@@ -104,7 +104,7 @@ if [[ -n "$issue_number" ]]; then
     age_minutes=$(( ($(date +%s) - updated_epoch) / 60 ))
     if (( age_minutes < REMINDER_MINUTES )); then
       echo "Still down, reminder sent ${age_minutes} min ago"
-      exit 1
+      exit 0
     fi
   fi
 
@@ -134,4 +134,4 @@ fi
 gh issue create -R "$REPO" --label "$LABEL" \
   --title "Afloria недоступна" \
   --body "$(printf '%s\n\n%s' "$text" "$run_url")" >/dev/null 2>&1 || true
-exit 1
+exit 0
