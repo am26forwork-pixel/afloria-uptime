@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check afloria.su
         env:
           SITE_URL: ${{ inputs.site_url || 'https://afloria.su/api/health' }}
